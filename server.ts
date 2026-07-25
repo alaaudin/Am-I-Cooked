@@ -59,10 +59,20 @@ const survivalIndexSchema = {
 
 // API Endpoint to check job survival index
 import checkFateHandler from "./api/check-fate";
+import giphySearchHandler from "./api/giphy-search";
 
 app.post("/api/check-fate", async (req, res) => {
   try {
     await checkFateHandler(req as any, res as any);
+  } catch (error) {
+    console.error("Error in handler:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+});
+
+app.get("/api/giphy-search", async (req, res) => {
+  try {
+    await giphySearchHandler(req as any, res as any);
   } catch (error) {
     console.error("Error in handler:", error);
     res.status(500).json({ error: "Internal Server Error" });

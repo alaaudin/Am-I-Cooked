@@ -285,13 +285,11 @@ export default function App() {
       // Attempt to fetch dynamic meme based on returned keyword
       try {
         const query = `${data.meme_keyword} funny gif`;
-        const giphyRes = await fetch(
-          `https://api.giphy.com/v1/gifs/search?api_key=dc6zaTOxFJmzC&q=${encodeURIComponent(query)}&limit=1&rating=pg`
-        );
+        const giphyRes = await fetch(`/api/giphy-search?q=${encodeURIComponent(query)}`);
         if (giphyRes.ok) {
           const giphyData = await giphyRes.json();
-          if (giphyData.data && giphyData.data.length > 0) {
-            setMemeUrl(giphyData.data[0].images.downsized_medium.url);
+          if (giphyData.gifUrl) {
+            setMemeUrl(giphyData.gifUrl);
           } else {
             setMemeUrl(MOOD_MEDIA[selectedMood].url);
           }
@@ -299,7 +297,7 @@ export default function App() {
           setMemeUrl(MOOD_MEDIA[selectedMood].url);
         }
       } catch (gifErr) {
-        console.error("Failed to query GIF", gifErr);
+        console.error("Giphy proxy query failed, fallback is handled automatically.", gifErr);
         setMemeUrl(MOOD_MEDIA[selectedMood].url);
       }
 
