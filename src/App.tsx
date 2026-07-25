@@ -271,34 +271,30 @@ export default function App() {
         });
       }
 
-      // Select starting mood based on severity
-      if (data.severity_level >= 8) {
-        setSelectedMood("resignation");
-      } else if (data.severity_level >= 6) {
-        setSelectedMood("panic");
+      // Determine IShowSpeed GIF query based on severity level (ensure no ladies by specifying male)
+      let giphyQuery = "ishowspeed calm male";
+      if (data.severity_level >= 7) {
+        giphyQuery = "ishowspeed rage crazy male";
       } else if (data.severity_level >= 4) {
-        setSelectedMood("cope");
-      } else {
-        setSelectedMood("denial");
+        giphyQuery = "ishowspeed talking male";
       }
 
-      // Attempt to fetch dynamic meme based on returned keyword
+      // Fetch the IShowSpeed GIF
       try {
-        const query = `${data.meme_keyword} funny gif`;
-        const giphyRes = await fetch(`/api/giphy-search?q=${encodeURIComponent(query)}`);
+        const giphyRes = await fetch(`/api/giphy-search?q=${encodeURIComponent(giphyQuery)}`);
         if (giphyRes.ok) {
           const giphyData = await giphyRes.json();
           if (giphyData.gifUrl) {
             setMemeUrl(giphyData.gifUrl);
           } else {
-            setMemeUrl(MOOD_MEDIA[selectedMood].url);
+            setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3kxa3NhdThubmRhYzIxcTRsNXdzNWFpYjVyZHZ5dGoxdGZtZjVpaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/HUkHmr0gJF6H6/giphy.gif");
           }
         } else {
-          setMemeUrl(MOOD_MEDIA[selectedMood].url);
+          setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3kxa3NhdThubmRhYzIxcTRsNXdzNWFpYjVyZHZ5dGoxdGZtZjVpaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/HUkHmr0gJF6H6/giphy.gif");
         }
       } catch (gifErr) {
         console.error("Giphy proxy query failed, fallback is handled automatically.", gifErr);
-        setMemeUrl(MOOD_MEDIA[selectedMood].url);
+        setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3kxa3NhdThubmRhYzIxcTRsNXdzNWFpYjVyZHZ5dGoxdGZtZjVpaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/HUkHmr0gJF6H6/giphy.gif");
       }
 
     } catch (err: any) {
@@ -728,28 +724,6 @@ Am I Cooked? AI Job Survival Index 💀`;
               <div className="space-y-3 pt-2">
                 <div className="flex justify-between items-center">
                   <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest block">Original Crisis Media Player</span>
-                  <span className="text-[9px] font-mono text-zinc-400 uppercase">Interactive Coping Tabs</span>
-                </div>
-
-                {/* Mood buttons switcher */}
-                <div className={`grid grid-cols-5 gap-1 p-1 rounded-lg border ${
-                  isDarkMode ? "bg-black border-zinc-850" : "bg-zinc-100 border-zinc-200"
-                }`}>
-                  {(Object.keys(MOOD_MEDIA) as MoodKey[]).map((moodKey) => (
-                    <button
-                      key={moodKey}
-                      onClick={() => setSelectedMood(moodKey)}
-                      className={`text-[9px] font-mono font-bold py-1.5 px-0.5 rounded transition-all uppercase text-center cursor-pointer ${
-                        selectedMood === moodKey
-                          ? isDarkMode 
-                            ? "bg-zinc-900 text-white" 
-                            : "bg-white text-zinc-950 shadow-sm"
-                          : "text-zinc-500 hover:text-zinc-700"
-                      }`}
-                    >
-                      {MOOD_MEDIA[moodKey].label}
-                    </button>
-                  ))}
                 </div>
 
                 {/* Visual Media Showcase Frame */}
@@ -757,10 +731,9 @@ Am I Cooked? AI Job Survival Index 💀`;
                   isDarkMode ? "bg-zinc-950 border-zinc-900" : "bg-zinc-100 border-zinc-250"
                 }`}>
                   
-                  {/* Priority check: Use selected mood media embed link */}
                   <img 
-                    src={selectedMood === "denial" && memeUrl ? memeUrl : MOOD_MEDIA[selectedMood].url} 
-                    alt={selectedMood} 
+                    src={memeUrl || "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3kxa3NhdThubmRhYzIxcTRsNXdzNWFpYjVyZHZ5dGoxdGZtZjVpaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/HUkHmr0gJF6H6/giphy.gif"} 
+                    alt="Career Fate GIF" 
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-300 select-none pointer-events-none"
                   />
@@ -771,7 +744,7 @@ Am I Cooked? AI Job Survival Index 💀`;
                       ? "bg-black/90 border-zinc-800 text-zinc-400" 
                       : "bg-white/95 border-zinc-200 text-zinc-600"
                   }`}>
-                    {MOOD_MEDIA[selectedMood].description}
+                    {result.status}
                   </div>
                 </div>
               </div>
