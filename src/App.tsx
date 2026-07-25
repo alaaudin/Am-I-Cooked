@@ -271,12 +271,12 @@ export default function App() {
         });
       }
 
-      // Determine IShowSpeed GIF query based on severity level (ensure no ladies by specifying male)
-      let giphyQuery = "ishowspeed extremely happy male";
+      // Determine IShowSpeed GIF query based on severity level
+      let giphyQuery = "ishowspeed happy";
       if (data.severity_level >= 7) {
-        giphyQuery = "ishowspeed crying crying male";
+        giphyQuery = "ishowspeed crying";
       } else if (data.severity_level >= 4) {
-        giphyQuery = "ishowspeed normal male";
+        giphyQuery = "ishowspeed talking";
       }
 
       // Fetch the IShowSpeed GIF
