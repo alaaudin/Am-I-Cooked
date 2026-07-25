@@ -271,12 +271,12 @@ export default function App() {
         });
       }
 
-      // Determine IShowSpeed GIF query based on severity level
-      let giphyQuery = "ishowspeed happy";
+      // Determine funny animated GIF query based on severity level (no ladies)
+      let giphyQuery = "spongebob dancing happy";
       if (data.severity_level >= 7) {
-        giphyQuery = "ishowspeed crying";
+        giphyQuery = "spongebob screaming fire panic";
       } else if (data.severity_level >= 4) {
-        giphyQuery = "ishowspeed talking";
+        giphyQuery = "spongebob drinking coffee waiting";
       }
 
       // Fetch the IShowSpeed GIF
