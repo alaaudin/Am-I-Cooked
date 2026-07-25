@@ -1,0 +1,6 @@
+{
+  "name": "Am I Cooked? — AI Job Survival Index",
+  "description": "An ultra-premium, sleek job survival tracker checking how cooked your career is by AI, featuring dark mode aesthetics and intelligent roasts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
