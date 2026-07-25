@@ -57,9 +57,10 @@ export default async function handler(req: any, res: any) {
   const sanitizedJobTitle = rawJobTitle.length > 120 ? rawJobTitle.slice(0, 120) + "..." : rawJobTitle;
 
   const prompt = `Analyze the job title: "${sanitizedJobTitle}".
-Assess how susceptible this job is to automation, AI, and large language models.
+Assess how susceptible this profession is to automation, AI, and large language models using real-world trends, statistics, and current AI capabilities.
 Provide a structured assessment adhering to the schema.
-Keep the tone brutal, witty, funny, sarcastic, and direct. Include emojis and modern internet humor.`;
+Keep the tone ultra extreme, brutally honest, incredibly witty, and highly sarcastic. Deliver a devastating roast explaining EXACTLY how and why AI (like LLMs, agents, or robotics) is currently replacing or will replace this specific job. Use real-world context.
+Language: English. Include modern internet humor and emojis.`;
 
   const activeGroqKey = req.body.groqApiKey || GROQ_API_KEY;
 
@@ -77,24 +78,24 @@ Keep the tone brutal, witty, funny, sarcastic, and direct. Include emojis and mo
           messages: [
             {
               role: "system",
-              content: `You are an AI job survival analyzer. You output strictly structured JSON matching the following schema. No markdown formatting, no conversational prelude, just JSON.
+              content: `You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. You output strictly structured JSON matching the following schema. No markdown formatting, no conversational prelude, just JSON.
 Schema:
 {
   "status": "e.g., 100% COOKED 💀 or SLIGHTLY TOASTED 🍞 or SAFE FOR NOW 🛡️",
   "survival_time": "e.g., 3 Weeks, 2 Days",
   "severity_level": integer between 1 and 10 (1 = totally safe, 10 = completely cooked/replaced),
-  "roast": "A brutal, extremely funny, witty 1-2 sentence roast about why AI is taking this exact job.",
+  "roast": "An ultra-extreme, brutal, and highly specific 2-3 sentence roast about why AI is taking this exact job. Mention real-world AI tools (like Devin, ChatGPT, Claude, Midjourney, etc.) or robotics that make them obsolete. Be ruthless.",
   "advice": "Short sarcastic 1-line career advice.",
   "meme_keyword": "A search keyword for a relevant meme/gif (e.g., 'crying cat', 'burning house', 'chill guy', 'fire', 'sleeping dog')"
 }`
             },
             {
               role: "user",
-              content: `Analyze the job title: "${sanitizedJobTitle}".`
+              content: prompt
             }
           ],
           response_format: { type: "json_object" },
-          temperature: 0.8
+          temperature: 0.9
         })
       });
 
@@ -124,7 +125,7 @@ Schema:
         model: "gemini-3.6-flash",
         contents: prompt,
         config: {
-          systemInstruction: "You are an AI job survival analyzer. You assess how vulnerable a job is to AI automation. Be witty, sarcastic, slightly cynical, and brutally honest.",
+          systemInstruction: "You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. Use specific real-world tools and AI agents to justify why they are cooked. Be ultra extreme, brutal, witty, sarcastic, slightly cynical, and brutally honest.",
           responseMimeType: "application/json",
           responseSchema: survivalIndexSchema,
           temperature: 0.95
