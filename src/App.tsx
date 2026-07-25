@@ -287,14 +287,14 @@ export default function App() {
           if (giphyData.gifUrl) {
             setMemeUrl(giphyData.gifUrl);
           } else {
-            setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3kxa3NhdThubmRhYzIxcTRsNXdzNWFpYjVyZHZ5dGoxdGZtZjVpaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/HUkHmr0gJF6H6/giphy.gif");
+            setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMThjNHBsdWkxeHl2bHRxdmdqZjhnNHh4eDVzZTZxbHkzbGNvNjBqZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o6wNPIj708IT13RbO/giphy.gif"); // Spongebob fallback
           }
         } else {
-          setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3kxa3NhdThubmRhYzIxcTRsNXdzNWFpYjVyZHZ5dGoxdGZtZjVpaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/HUkHmr0gJF6H6/giphy.gif");
+          setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMThjNHBsdWkxeHl2bHRxdmdqZjhnNHh4eDVzZTZxbHkzbGNvNjBqZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o6wNPIj708IT13RbO/giphy.gif");
         }
       } catch (gifErr) {
         console.error("Giphy proxy query failed, fallback is handled automatically.", gifErr);
-        setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3kxa3NhdThubmRhYzIxcTRsNXdzNWFpYjVyZHZ5dGoxdGZtZjVpaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/HUkHmr0gJF6H6/giphy.gif");
+        setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMThjNHBsdWkxeHl2bHRxdmdqZjhnNHh4eDVzZTZxbHkzbGNvNjBqZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o6wNPIj708IT13RbO/giphy.gif");
       }
 
     } catch (err: any) {
