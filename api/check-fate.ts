@@ -57,9 +57,9 @@ export default async function handler(req: any, res: any) {
   const sanitizedJobTitle = rawJobTitle.length > 120 ? rawJobTitle.slice(0, 120) + "..." : rawJobTitle;
 
   const prompt = `Analyze the job title: "${sanitizedJobTitle}".
-Assess how susceptible this profession is to automation, AI, and large language models using real-world trends, statistics, and current AI capabilities.
+Assess how susceptible this profession is to automation, AI, and large language models.
 Provide a structured assessment adhering to the schema.
-Keep the tone ultra extreme, brutally honest, incredibly witty, and highly sarcastic. Deliver a devastating roast explaining EXACTLY how and why AI (like LLMs, agents, or robotics) is currently replacing or will replace this specific job. Use real-world context.
+Keep the tone ultra extreme, brutally honest, incredibly witty, and highly sarcastic. Deliver a short, devastating, absolutely filthy and ruthless 1-sentence roast explaining EXACTLY how AI (like LLMs or robotics) is replacing them. Keep it brief but deadly.
 Language: English. Include modern internet humor and emojis.`;
 
   const activeGroqKey = req.body.groqApiKey || GROQ_API_KEY;
@@ -82,11 +82,11 @@ Language: English. Include modern internet humor and emojis.`;
 Schema:
 {
   "status": "e.g., 100% COOKED 💀 or SLIGHTLY TOASTED 🍞 or SAFE FOR NOW 🛡️",
-  "survival_time": "e.g., 3 Weeks, 2 Days",
+  "survival_time": "e.g., 3 Weeks",
   "severity_level": integer between 1 and 10 (1 = totally safe, 10 = completely cooked/replaced),
-  "roast": "An ultra-extreme, brutal, and highly specific 2-3 sentence roast about why AI is taking this exact job. Mention real-world AI tools (like Devin, ChatGPT, Claude, Midjourney, etc.) or robotics that make them obsolete. Be ruthless.",
+  "roast": "A very short, ultra-extreme, absolutely ruthless 1-sentence roast about why AI is taking this exact job. Be as dirty, brutal, and mean as possible.",
   "advice": "Short sarcastic 1-line career advice.",
-  "meme_keyword": "A search keyword for a relevant meme/gif (e.g., 'crying cat', 'burning house', 'chill guy', 'fire', 'sleeping dog')"
+  "meme_keyword": "A search keyword for a relevant meme/gif"
 }`
             },
             {

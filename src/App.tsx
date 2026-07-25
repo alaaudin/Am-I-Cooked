@@ -272,11 +272,11 @@ export default function App() {
       }
 
       // Determine IShowSpeed GIF query based on severity level (ensure no ladies by specifying male)
-      let giphyQuery = "ishowspeed calm male";
+      let giphyQuery = "ishowspeed extremely happy male";
       if (data.severity_level >= 7) {
-        giphyQuery = "ishowspeed rage crazy male";
+        giphyQuery = "ishowspeed crying crying male";
       } else if (data.severity_level >= 4) {
-        giphyQuery = "ishowspeed talking male";
+        giphyQuery = "ishowspeed normal male";
       }
 
       // Fetch the IShowSpeed GIF
