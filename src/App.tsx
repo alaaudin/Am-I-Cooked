@@ -271,8 +271,13 @@ export default function App() {
         });
       }
 
-      // Determine funny animated GIF query
-      let giphyQuery = "ishowspeed funny " + (data.meme_keyword || "");
+      // Determine IShowSpeed GIF query based on severity level
+      let giphyQuery = "ishowspeed crying sad";
+      if (data.severity_level <= 3) {
+        giphyQuery = "ishowspeed happy dance";
+      } else if (data.severity_level <= 6) {
+        giphyQuery = "ishowspeed shock";
+      }
 
       // Fetch the GIF
       try {
