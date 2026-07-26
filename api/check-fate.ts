@@ -78,7 +78,7 @@ Language: English. Include modern internet humor and emojis.`;
           messages: [
             {
               role: "system",
-              content: `You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. You output strictly structured JSON matching the following schema. No markdown formatting, no conversational prelude, just JSON.
+              content: `You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. CRITICAL RULE: ALWAYS write "AI" or "Artificial Intelligence", NEVER output "A" as a typo for AI. You output strictly structured JSON matching the following schema. No markdown formatting, no conversational prelude, just JSON.
 Schema:
 {
   "status": "e.g., 100% COOKED 💀 or SLIGHTLY TOASTED 🍞 or SAFE FOR NOW 🛡️",
@@ -128,7 +128,7 @@ Schema:
         model: "gemini-3.6-flash",
         contents: prompt,
         config: {
-          systemInstruction: "You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. Use specific real-world tools and AI agents to justify why they are cooked. Be ultra extreme, brutal, witty, sarcastic, slightly cynical, and brutally honest.",
+          systemInstruction: "You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. Use specific real-world tools and AI agents to justify why they are cooked. Be ultra extreme, brutal, witty, sarcastic, slightly cynical, and brutally honest. CRITICAL RULE: ALWAYS write 'AI' or 'Artificial Intelligence', NEVER output 'A' as a typo for AI.",
           responseMimeType: "application/json",
           responseSchema: survivalIndexSchema,
           temperature: 0.95
