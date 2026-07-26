@@ -26,6 +26,7 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import { toPng } from "html-to-image";
 import confetti from "canvas-confetti";
+import { Analytics } from '@vercel/analytics/react';
 
 interface SurvivalResult {
   status: string;
@@ -1003,6 +1004,7 @@ Am I Cooked? AI Job Survival Index 💀`;
       <footer className="max-w-xl mx-auto w-full text-center text-zinc-500 text-[10px] font-mono border-t pt-6 select-none mt-8 border-zinc-500/10">
         <span>COGNITIVE TRANSITION DETERMINATION MODEL. ALL FATES SEALED.</span>
       </footer>
+      <Analytics />
     </div>
   );
 }
