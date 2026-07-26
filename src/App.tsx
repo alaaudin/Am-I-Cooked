@@ -287,14 +287,14 @@ export default function App() {
           if (giphyData.gifUrl) {
             setMemeUrl(giphyData.gifUrl);
           } else {
-            setMemeUrl("https://media.giphy.com/media/NTur7XlVDUdqM/giphy.gif"); // Safe fallback (This is fine dog)
+            setMemeUrl("https://media1.tenor.com/m/8Y3XQjQvVj4AAAAC/ishowspeed-speed.gif"); // IShowSpeed fallback
           }
         } else {
-          setMemeUrl("https://media.giphy.com/media/NTur7XlVDUdqM/giphy.gif");
+          setMemeUrl("https://media1.tenor.com/m/8Y3XQjQvVj4AAAAC/ishowspeed-speed.gif");
         }
       } catch (gifErr) {
         console.error("Giphy proxy query failed, fallback is handled automatically.", gifErr);
-        setMemeUrl("https://media.giphy.com/media/NTur7XlVDUdqM/giphy.gif");
+        setMemeUrl("https://media1.tenor.com/m/8Y3XQjQvVj4AAAAC/ishowspeed-speed.gif");
       }
 
     } catch (err: any) {
