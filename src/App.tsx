@@ -272,7 +272,7 @@ export default function App() {
       }
 
       // Determine funny animated GIF query
-      let giphyQuery = data.meme_keyword || "spongebob dancing happy";
+      let giphyQuery = "ishowspeed funny " + (data.meme_keyword || "");
 
       // Fetch the GIF
       try {
