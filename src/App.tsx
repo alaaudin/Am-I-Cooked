@@ -271,15 +271,10 @@ export default function App() {
         });
       }
 
-      // Determine funny animated GIF query based on severity level (no ladies)
-      let giphyQuery = "spongebob dancing happy";
-      if (data.severity_level >= 7) {
-        giphyQuery = "spongebob screaming fire panic";
-      } else if (data.severity_level >= 4) {
-        giphyQuery = "spongebob drinking coffee waiting";
-      }
+      // Determine funny animated GIF query
+      let giphyQuery = data.meme_keyword || "spongebob dancing happy";
 
-      // Fetch the IShowSpeed GIF
+      // Fetch the GIF
       try {
         const giphyRes = await fetch(`/api/giphy-search?q=${encodeURIComponent(giphyQuery)}`);
         if (giphyRes.ok) {
@@ -287,14 +282,14 @@ export default function App() {
           if (giphyData.gifUrl) {
             setMemeUrl(giphyData.gifUrl);
           } else {
-            setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMThjNHBsdWkxeHl2bHRxdmdqZjhnNHh4eDVzZTZxbHkzbGNvNjBqZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o6wNPIj708IT13RbO/giphy.gif"); // Spongebob fallback
+            setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y5amZ4Zm1hbDB3Mnl6NHRsb215MnNidTV2MGJmMnV4OHpyOXp1NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9M5jK4GXfD6cIpj2Wf/giphy.gif"); // Safe fallback
           }
         } else {
-          setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMThjNHBsdWkxeHl2bHRxdmdqZjhnNHh4eDVzZTZxbHkzbGNvNjBqZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o6wNPIj708IT13RbO/giphy.gif");
+          setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y5amZ4Zm1hbDB3Mnl6NHRsb215MnNidTV2MGJmMnV4OHpyOXp1NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9M5jK4GXfD6cIpj2Wf/giphy.gif");
         }
       } catch (gifErr) {
         console.error("Giphy proxy query failed, fallback is handled automatically.", gifErr);
-        setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMThjNHBsdWkxeHl2bHRxdmdqZjhnNHh4eDVzZTZxbHkzbGNvNjBqZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o6wNPIj708IT13RbO/giphy.gif");
+        setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y5amZ4Zm1hbDB3Mnl6NHRsb215MnNidTV2MGJmMnV4OHpyOXp1NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9M5jK4GXfD6cIpj2Wf/giphy.gif");
       }
 
     } catch (err: any) {
