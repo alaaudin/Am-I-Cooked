@@ -107,6 +107,9 @@ Schema:
       const content = data.choices?.[0]?.message?.content;
       if (content) {
         const parsed = JSON.parse(content);
+        if (parsed.roast) {
+          parsed.roast = parsed.roast.replace(/\bA is\b/g, "AI is").replace(/^A is\b/g, "AI is");
+        }
         return res.status(200).json({ ...parsed, provider: "groq" });
       }
     } catch (groqError: any) {
@@ -138,6 +141,9 @@ Schema:
       }
 
       const parsed = JSON.parse(text);
+      if (parsed.roast) {
+        parsed.roast = parsed.roast.replace(/\bA is\b/g, "AI is").replace(/^A is\b/g, "AI is");
+      }
       return res.status(200).json({ ...parsed, provider: "gemini" });
 
     } catch (geminiError: any) {

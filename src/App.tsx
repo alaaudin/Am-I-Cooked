@@ -789,11 +789,7 @@ Am I Cooked? AI Job Survival Index 💀`;
                 </button>
               </div>
 
-              {/* AI Sector logs metadata footer */}
-              <div className="flex items-center justify-between text-[9px] font-mono text-zinc-600 uppercase pt-2">
-                <span>VERDICT ZONE: COGNITIVE-FATE-001</span>
-                <span>PROVIDER: {result.provider || "Gemini"}</span>
-              </div>
+
             </motion.div>
           )}
         </AnimatePresence>
