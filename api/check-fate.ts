@@ -79,7 +79,7 @@ Language: English. Include modern internet humor and emojis.`;
           messages: [
             {
               role: "system",
-              content: `You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. CRITICAL RULE: ALWAYS write "AI" or "Artificial Intelligence", NEVER output "A" as a typo for AI. Always spell the user's job title perfectly. You output strictly structured JSON matching the following schema. No markdown formatting, no conversational prelude, just JSON.
+              content: `You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. CRITICAL RULE: ALWAYS refer to the automated system as "AI" or "Artificial Intelligence". Always spell the user's job title perfectly. You output strictly structured JSON matching the following schema. No markdown formatting, no conversational prelude, just JSON.
 Schema:
 {
   "status": "e.g., 100% COOKED 💀 or SLIGHTLY TOASTED 🍞 or SAFE FOR NOW 🛡️",
@@ -110,18 +110,16 @@ Schema:
         const parsed = JSON.parse(content);
         if (parsed.roast) {
           // Strictly fix standalone "A" being used instead of "AI"
-          parsed.roast = parsed.roast.replace(/\bA\b(?=\s+(will|is|can|could|has|takes|replaces|is being|already|literally|does|doesn't|don't|did|didn't|always|never|just|might|may|must|should|would|shall|ought|to|be|am|are|was|were|be|been|being|have|has|had|do|does|did|can|could|shall|should|will|would|may|might|must)\b)/g, "AI");
+          parsed.roast = parsed.roast.replace(/\bA\b(?=\s+(will|is|can|could|has|takes|replaces|is being|already|literally|does|doesn't|don't|did|didn't|always|never|just|might|may|must|should|would|shall|ought|to|be|am|are|was|were|be|been|being|have|has|had|do|does|did|can|could|shall|should|will|would|may|might|must)\b)/gi, "AI");
           
           // STRICT FIX: Ensure exact job title is used. If it hallucinated a plural or misspelled word at the start, fix it.
           const jobRegex = new RegExp(sanitizedJobTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), "i");
           if (!jobRegex.test(parsed.roast)) {
-             // If the exact job title is missing, prepend it or replace the first word if it looks like a typo
-             const firstWord = parsed.roast.split(" ")[0];
-             // Simple heuristic: just inject it if missing
-             if (firstWord.length > 2 && !parsed.roast.toLowerCase().includes("you")) {
-               parsed.roast = \`\${sanitizedJobTitle}s: \${parsed.roast}\`;
+             const firstWord = parsed.roast.split(" ")[0].replace(/[^a-zA-Z]/g, "");
+             if (firstWord.toLowerCase() === "ai" || (firstWord.length > 2 && !parsed.roast.toLowerCase().includes("you"))) {
+               parsed.roast = `${sanitizedJobTitle}s: ${parsed.roast}`;
              } else {
-               parsed.roast = parsed.roast.replace(/^([A-Z][a-z]+s?\b)/, \`\${sanitizedJobTitle}s\`);
+               parsed.roast = parsed.roast.replace(/^([^a-zA-Z]*)([A-Z][a-z]+s?\b)/, `$1${sanitizedJobTitle}s`);
              }
           }
         }
@@ -143,7 +141,7 @@ Schema:
         model: "gemini-3.6-flash",
         contents: prompt,
         config: {
-          systemInstruction: "You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. Use specific real-world tools and AI agents to justify why they are cooked. Be ultra extreme, brutal, witty, sarcastic, slightly cynical, and brutally honest. CRITICAL RULE: ALWAYS write 'AI' or 'Artificial Intelligence', NEVER output 'A' as a typo for AI. Always spell the user's job title perfectly.",
+          systemInstruction: "You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. Use specific real-world tools and AI agents to justify why they are cooked. Be ultra extreme, brutal, witty, sarcastic, slightly cynical, and brutally honest. CRITICAL RULE: ALWAYS refer to the automated system as 'AI' or 'Artificial Intelligence'. Always spell the user's job title perfectly.",
           responseMimeType: "application/json",
           responseSchema: survivalIndexSchema,
           temperature: 0.95
@@ -157,15 +155,15 @@ Schema:
 
       const parsed = JSON.parse(text);
       if (parsed.roast) {
-        parsed.roast = parsed.roast.replace(/\bA\b(?=\s+(will|is|can|could|has|takes|replaces|is being|already|literally|does|doesn't|don't|did|didn't|always|never|just|might|may|must|should|would|shall|ought|to|be|am|are|was|were|be|been|being|have|has|had|do|does|did|can|could|shall|should|will|would|may|might|must)\b)/g, "AI");
+        parsed.roast = parsed.roast.replace(/\bA\b(?=\s+(will|is|can|could|has|takes|replaces|is being|already|literally|does|doesn't|don't|did|didn't|always|never|just|might|may|must|should|would|shall|ought|to|be|am|are|was|were|be|been|being|have|has|had|do|does|did|can|could|shall|should|will|would|may|might|must)\b)/gi, "AI");
         
         const jobRegex = new RegExp(sanitizedJobTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), "i");
         if (!jobRegex.test(parsed.roast)) {
-           const firstWord = parsed.roast.split(" ")[0];
-           if (firstWord.length > 2 && !parsed.roast.toLowerCase().includes("you")) {
-             parsed.roast = \`\${sanitizedJobTitle}s: \${parsed.roast}\`;
+           const firstWord = parsed.roast.split(" ")[0].replace(/[^a-zA-Z]/g, "");
+           if (firstWord.toLowerCase() === "ai" || (firstWord.length > 2 && !parsed.roast.toLowerCase().includes("you"))) {
+             parsed.roast = `${sanitizedJobTitle}s: ${parsed.roast}`;
            } else {
-             parsed.roast = parsed.roast.replace(/^([A-Z][a-z]+s?\b)/, \`\${sanitizedJobTitle}s\`);
+             parsed.roast = parsed.roast.replace(/^([^a-zA-Z]*)([A-Z][a-z]+s?\b)/, `$1${sanitizedJobTitle}s`);
            }
         }
       }
