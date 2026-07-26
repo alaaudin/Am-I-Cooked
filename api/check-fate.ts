@@ -28,15 +28,15 @@ const survivalIndexSchema = {
     },
     roast: {
       type: Type.STRING,
-      description: "A brutal, extremely funny, witty 1-2 sentence roast about why AI is taking this exact job."
+      description: "Provide a brutal, extremely funny, witty 1-2 sentence roast about why AI is taking this exact job."
     },
     advice: {
       type: Type.STRING,
-      description: "Short sarcastic, funny 1-line career advice."
+      description: "Provide short sarcastic, funny 1-line career advice."
     },
     meme_keyword: {
       type: Type.STRING,
-      description: "A single search keyword or short phrase for a relevant meme/gif (e.g., 'crying cat', 'burning house', 'chill guy', 'fire', 'screaming', 'sleeping dog', 'coping')"
+      description: "Provide a single search keyword or short phrase for a relevant meme/gif (e.g., 'crying cat', 'burning house', 'chill guy', 'fire', 'screaming', 'sleeping dog', 'coping')"
     }
   },
   required: ["status", "survival_time", "severity_level", "roast", "advice", "meme_keyword"]
@@ -60,6 +60,7 @@ export default async function handler(req: any, res: any) {
 Assess how susceptible this profession is to automation, AI, and large language models.
 Provide a structured assessment adhering to the schema.
 Keep the tone ultra extreme, brutally honest, incredibly witty, and highly sarcastic. Deliver a short, devastating, absolutely filthy and ruthless 1-sentence roast explaining EXACTLY how AI (like LLMs or robotics) is replacing them. Keep it brief but deadly.
+CRITICAL: You MUST use the exact spelling of the job title "${sanitizedJobTitle}" in your roast. Do not misspell it (e.g. do not write 'Plots' instead of 'Pilots').
 Language: English. Include modern internet humor and emojis.`;
 
   const activeGroqKey = req.body.groqApiKey || GROQ_API_KEY;
@@ -78,15 +79,15 @@ Language: English. Include modern internet humor and emojis.`;
           messages: [
             {
               role: "system",
-              content: `You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. CRITICAL RULE: ALWAYS write "AI" or "Artificial Intelligence", NEVER output "A" as a typo for AI. You output strictly structured JSON matching the following schema. No markdown formatting, no conversational prelude, just JSON.
+              content: `You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. CRITICAL RULE: ALWAYS write "AI" or "Artificial Intelligence", NEVER output "A" as a typo for AI. Always spell the user's job title perfectly. You output strictly structured JSON matching the following schema. No markdown formatting, no conversational prelude, just JSON.
 Schema:
 {
   "status": "e.g., 100% COOKED 💀 or SLIGHTLY TOASTED 🍞 or SAFE FOR NOW 🛡️",
   "survival_time": "e.g., 3 Weeks",
   "severity_level": integer between 1 and 10 (1 = totally safe, 10 = completely cooked/replaced),
-  "roast": "A very short, ultra-extreme, absolutely ruthless 1-sentence roast about why AI is taking this exact job. Be as dirty, brutal, and mean as possible.",
-  "advice": "Short sarcastic 1-line career advice.",
-  "meme_keyword": "A search keyword for a relevant meme/gif"
+  "roast": "Provide a very short, ultra-extreme, absolutely ruthless 1-sentence roast about why AI is taking this exact job. Be as dirty, brutal, and mean as possible.",
+  "advice": "Provide short sarcastic 1-line career advice.",
+  "meme_keyword": "Provide a search keyword for a relevant meme/gif"
 }`
             },
             {
@@ -108,7 +109,21 @@ Schema:
       if (content) {
         const parsed = JSON.parse(content);
         if (parsed.roast) {
-          parsed.roast = parsed.roast.replace(/\bA is\b/g, "AI is").replace(/^A is\b/g, "AI is");
+          // Strictly fix standalone "A" being used instead of "AI"
+          parsed.roast = parsed.roast.replace(/\bA\b(?=\s+(will|is|can|could|has|takes|replaces|is being|already|literally|does|doesn't|don't|did|didn't|always|never|just|might|may|must|should|would|shall|ought|to|be|am|are|was|were|be|been|being|have|has|had|do|does|did|can|could|shall|should|will|would|may|might|must)\b)/g, "AI");
+          
+          // STRICT FIX: Ensure exact job title is used. If it hallucinated a plural or misspelled word at the start, fix it.
+          const jobRegex = new RegExp(sanitizedJobTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), "i");
+          if (!jobRegex.test(parsed.roast)) {
+             // If the exact job title is missing, prepend it or replace the first word if it looks like a typo
+             const firstWord = parsed.roast.split(" ")[0];
+             // Simple heuristic: just inject it if missing
+             if (firstWord.length > 2 && !parsed.roast.toLowerCase().includes("you")) {
+               parsed.roast = \`\${sanitizedJobTitle}s: \${parsed.roast}\`;
+             } else {
+               parsed.roast = parsed.roast.replace(/^([A-Z][a-z]+s?\b)/, \`\${sanitizedJobTitle}s\`);
+             }
+          }
         }
         return res.status(200).json({ ...parsed, provider: "groq" });
       }
@@ -128,7 +143,7 @@ Schema:
         model: "gemini-3.6-flash",
         contents: prompt,
         config: {
-          systemInstruction: "You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. Use specific real-world tools and AI agents to justify why they are cooked. Be ultra extreme, brutal, witty, sarcastic, slightly cynical, and brutally honest. CRITICAL RULE: ALWAYS write 'AI' or 'Artificial Intelligence', NEVER output 'A' as a typo for AI.",
+          systemInstruction: "You are an AI job survival analyzer. Your goal is to absolutely obliterate the user's hope for their career by explaining how real-world AI is replacing them. Use specific real-world tools and AI agents to justify why they are cooked. Be ultra extreme, brutal, witty, sarcastic, slightly cynical, and brutally honest. CRITICAL RULE: ALWAYS write 'AI' or 'Artificial Intelligence', NEVER output 'A' as a typo for AI. Always spell the user's job title perfectly.",
           responseMimeType: "application/json",
           responseSchema: survivalIndexSchema,
           temperature: 0.95
@@ -142,7 +157,17 @@ Schema:
 
       const parsed = JSON.parse(text);
       if (parsed.roast) {
-        parsed.roast = parsed.roast.replace(/\bA is\b/g, "AI is").replace(/^A is\b/g, "AI is");
+        parsed.roast = parsed.roast.replace(/\bA\b(?=\s+(will|is|can|could|has|takes|replaces|is being|already|literally|does|doesn't|don't|did|didn't|always|never|just|might|may|must|should|would|shall|ought|to|be|am|are|was|were|be|been|being|have|has|had|do|does|did|can|could|shall|should|will|would|may|might|must)\b)/g, "AI");
+        
+        const jobRegex = new RegExp(sanitizedJobTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), "i");
+        if (!jobRegex.test(parsed.roast)) {
+           const firstWord = parsed.roast.split(" ")[0];
+           if (firstWord.length > 2 && !parsed.roast.toLowerCase().includes("you")) {
+             parsed.roast = \`\${sanitizedJobTitle}s: \${parsed.roast}\`;
+           } else {
+             parsed.roast = parsed.roast.replace(/^([A-Z][a-z]+s?\b)/, \`\${sanitizedJobTitle}s\`);
+           }
+        }
       }
       return res.status(200).json({ ...parsed, provider: "gemini" });
 
