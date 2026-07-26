@@ -276,7 +276,7 @@ export default function App() {
       if (data.severity_level <= 3) {
         giphyQuery = "ishowspeed happy dance";
       } else if (data.severity_level <= 6) {
-        giphyQuery = "ishowspeed shock";
+        giphyQuery = "ishowspeed confused staring";
       }
 
       // Fetch the GIF
