@@ -271,30 +271,16 @@ export default function App() {
         });
       }
 
-      // Determine IShowSpeed GIF query based on severity level
-      let giphyQuery = "ishowspeed crying sad";
+      // Set direct GIF links based on severity level
       if (data.severity_level <= 3) {
-        giphyQuery = "ishowspeed happy dance";
+        // Safe (Green) - Still using the IShowSpeed fallback happy/safe GIF since no custom one was provided
+        setMemeUrl("https://media1.tenor.com/m/8Y3XQjQvVj4AAAAC/ishowspeed-speed.gif"); 
       } else if (data.severity_level <= 6) {
-        giphyQuery = "ishowspeed confused staring";
-      }
-
-      // Fetch the GIF
-      try {
-        const giphyRes = await fetch(`/api/giphy-search?q=${encodeURIComponent(giphyQuery)}`);
-        if (giphyRes.ok) {
-          const giphyData = await giphyRes.json();
-          if (giphyData.gifUrl) {
-            setMemeUrl(giphyData.gifUrl);
-          } else {
-            setMemeUrl("https://media1.tenor.com/m/8Y3XQjQvVj4AAAAC/ishowspeed-speed.gif"); // IShowSpeed fallback
-          }
-        } else {
-          setMemeUrl("https://media1.tenor.com/m/8Y3XQjQvVj4AAAAC/ishowspeed-speed.gif");
-        }
-      } catch (gifErr) {
-        console.error("Giphy proxy query failed, fallback is handled automatically.", gifErr);
-        setMemeUrl("https://media1.tenor.com/m/8Y3XQjQvVj4AAAAC/ishowspeed-speed.gif");
+        // Slightly Toasted (Yellow)
+        setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExeW5oenRlZW00enV4cG9jZW5qdGs5MG04OHR5cmh4ejB6ZTVsZXFkNCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/okfvUCpgArv3y/giphy.gif");
+      } else {
+        // Fully Cooked (Red)
+        setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHBoMmVuN2ZtdHRkYWxncjBvNXdseGN0MjIydm1qa2Z0anNzZHhtbSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YqokNLJIkFKzCrHOQP/giphy.gif");
       }
 
     } catch (err: any) {
