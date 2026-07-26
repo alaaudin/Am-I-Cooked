@@ -282,14 +282,14 @@ export default function App() {
           if (giphyData.gifUrl) {
             setMemeUrl(giphyData.gifUrl);
           } else {
-            setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y5amZ4Zm1hbDB3Mnl6NHRsb215MnNidTV2MGJmMnV4OHpyOXp1NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9M5jK4GXfD6cIpj2Wf/giphy.gif"); // Safe fallback
+            setMemeUrl("https://media.giphy.com/media/NTur7XlVDUdqM/giphy.gif"); // Safe fallback (This is fine dog)
           }
         } else {
-          setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y5amZ4Zm1hbDB3Mnl6NHRsb215MnNidTV2MGJmMnV4OHpyOXp1NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9M5jK4GXfD6cIpj2Wf/giphy.gif");
+          setMemeUrl("https://media.giphy.com/media/NTur7XlVDUdqM/giphy.gif");
         }
       } catch (gifErr) {
         console.error("Giphy proxy query failed, fallback is handled automatically.", gifErr);
-        setMemeUrl("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y5amZ4Zm1hbDB3Mnl6NHRsb215MnNidTV2MGJmMnV4OHpyOXp1NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9M5jK4GXfD6cIpj2Wf/giphy.gif");
+        setMemeUrl("https://media.giphy.com/media/NTur7XlVDUdqM/giphy.gif");
       }
 
     } catch (err: any) {
